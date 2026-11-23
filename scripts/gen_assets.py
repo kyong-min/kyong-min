@@ -338,9 +338,23 @@ def logo_box(x, y, inner, c):
             f'<g transform="translate({x+9} {y+9})">{inner}</g>')
 
 
-CARBIX_LOGO = ('<circle cx="20" cy="20" r="17" fill="none" stroke="#2ea043" stroke-width="3"/>'
-               '<path d="M27 13.5a9 9 0 1 0 0 13" stroke="#2ea043" stroke-width="3.2" stroke-linecap="round" fill="none"/>'
-               '<path d="M20 9c4 3 4 8 0 11" stroke="#39d3bb" stroke-width="2" fill="none" stroke-linecap="round"/>')
+_CARBIX_LOGO_B64 = (
+    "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"
+)
+CARBIX_LOGO = f'<image href="data:image/png;base64,{_CARBIX_LOGO_B64}" x="0" y="0" width="40" height="40"/>'
 
 
 def carbix(theme):
@@ -367,7 +381,7 @@ def carbix(theme):
     o.append(txt(98, 241, "augmentation pipeline for the VLM dataset, model validation, QA, and every pitch.", 14, c["muted"]))
     # outcomes
     outs = [("🥇", "Gold Prize", "KIIT 2026 · 1st author", c["gold"]),
-            ("🏆", "2nd place", "SW Sangsang-Gieop 2026", c["accent"]),
+            ("🏆", "2nd place", "SW Startup 2026", c["accent"]),
             ("📄", "Patent", "KIPO 10-2026-0202274", c["green"]),
             ("©", "SW copyright", "C-2026-037429", c["green"])]
     for i, (e, a, s, acol) in enumerate(outs):
@@ -405,7 +419,9 @@ def carbix(theme):
 def awards(theme):
     c = THEMES[theme]
     rows = [
-        ("Sep 2026", "Top Excellence Award · 2nd place", "SW Sangsang-Gieop SW/IT Startup Competition — Carbix, selected for CES 2027", c["gold"]),
+        ("Nov 2026", "Grand Prize · 1st place", "2026 K-AWARDS · Korea Digital Agency Association — Carbix, Public·ESG Digital Innovation (Univ. Division)", c["gold"]),
+        ("Nov 2026", "Encouragement Award · 3rd place", "AI·SW University Alliance Festival — Carbix", c["accent"]),
+        ("Sep 2026", "Top Excellence Award · 2nd place", "SW Startup SW/IT Competition — Carbix, selected for CES 2027", c["gold"]),
         ("Jun 2026", "Gold Prize", "KIIT Undergraduate Paper Competition — Carbix, first author", c["gold"]),
         ("May 2026", "Outstanding Paper Award", "KAICTS Spring Conference — Upright, real-time posture correction", c["accent"]),
         ("Jul 2025", "Achievement Award", "Qualcomm Institute AI Entrepreneurship Program, UC San Diego", c["accent"]),
