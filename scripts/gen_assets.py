@@ -421,7 +421,7 @@ def awards(theme):
     rows = [
         ("Nov 2026", "Grand Prize · 1st place", "2026 K-AWARDS · Korea Digital Agency Association — Carbix, Public·ESG Digital Innovation (Univ. Division)", c["gold"]),
         ("Nov 2026", "Encouragement Award · 3rd place", "AI·SW University Alliance Festival — Carbix", c["accent"]),
-        ("Sep 2026", "Top Excellence Award · 2nd place", "SW Startup SW/IT Competition — Carbix, selected for CES 2027", c["gold"]),
+        ("Sep 2026", "Top Excellence Award · 2nd place", "SW/IT Startup Competition — Carbix, selected for CES 2027", c["gold"]),
         ("Jun 2026", "Gold Prize", "KIIT Undergraduate Paper Competition — Carbix, first author", c["gold"]),
         ("May 2026", "Outstanding Paper Award", "KAICTS Spring Conference — Upright, real-time posture correction", c["accent"]),
         ("Jul 2025", "Achievement Award", "Qualcomm Institute AI Entrepreneurship Program, UC San Diego", c["accent"]),
