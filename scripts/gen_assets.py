@@ -420,7 +420,7 @@ def awards(theme):
     c = THEMES[theme]
     rows = [
         ("Nov 2026", "Grand Prize · 1st place", "2026 K-AWARDS · Korea Digital Agency Association — Carbix, Public·ESG Digital Innovation (Univ. Division)", c["gold"]),
-        ("Nov 2026", "Excellence Award · 2nd place", "Kyonggi Univ. Capstone Design Competition (University-wide) — Carbix", c["gold"]),
+        ("Dec 2026", "Excellence Award · 2nd place", "Kyonggi Univ. Capstone Design Competition (University-wide) — Carbix", c["gold"]),
         ("Nov 2026", "Encouragement Award · 3rd place", "AI·SW University Alliance Festival — Carbix", c["accent"]),
         ("Sep 2026", "Top Excellence Award · 2nd place", "SW/IT Startup Competition — Carbix, selected for CES 2027", c["gold"]),
         ("Jun 2026", "Gold Prize", "KIIT Undergraduate Paper Competition — Carbix, first author", c["gold"]),
