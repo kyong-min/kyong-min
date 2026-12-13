@@ -84,38 +84,45 @@ def pixel_word(word, x0, y0, px, fill, shadow):
                     back.append(f'<rect x="{x+4}" y="{y+4}" width="{px}" height="{px}"/>')
                     front.append(f'<rect x="{x}" y="{y}" width="{px-1.2}" height="{px-1.2}"/>')
     return (f'<g fill="{shadow}" stroke="#39d3bb" stroke-opacity=".35" stroke-width=".8">{"".join(back)}</g>'
-            f'<g fill="{fill}" filter="url(#glow)">{"".join(front)}</g>')
+            f'<g fill="{fill}">{"".join(front)}</g>')
 
 
 # --------------------------------------------------------------------------- hero
+
+def rot(i):
+    """Caption i owns slot [4i, 4i+4) of a 16s cycle; all stop at 48s, then base styles show caption 0."""
+    if i == 0:
+        return "animation-delay:0s;animation-iteration-count:3"
+    return f"animation-delay:-{16 - 4 * i}s;animation-iteration-count:{4 - i / 4:g}"
+
 def hero():
     W, H = 1200, 580
     style = """
 .ln{opacity:0;animation:in .01s linear forwards}
 @keyframes in{to{opacity:1}}
-.cur{animation:blink 1s steps(1) infinite}
+.cur{animation:blink 1s steps(1) 12}
 @keyframes blink{50%{opacity:0}}
-.scan{animation:scan 4s ease-in-out infinite}
+.scan{opacity:0;animation:scan 4s ease-in-out 3}
 @keyframes scan{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(196px);opacity:0}}
-.bx{opacity:0;animation:bx 8s infinite}
-@keyframes bx{0%,100%{opacity:0}20%,80%{opacity:1}}
-.cap{opacity:0;animation:cap 16s infinite}
+.bx{opacity:0;animation:bx 1s ease-out forwards}
+@keyframes bx{to{opacity:1}}
+.cap{opacity:0;animation:cap 16s 3}
+.cap.first{opacity:1}
 @keyframes cap{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}
-.seg{animation:seg 16s infinite}
-@keyframes seg{0%{fill:#39d3bb}24.9%{fill:#39d3bb}25%,100%{fill:#2a313a}}
-.lbl{animation:lbl 16s infinite}
-@keyframes lbl{0%{fill:#e6edf3}24.9%{fill:#e6edf3}25%,100%{fill:#4d5562}}
-.bar1{animation:grow 8s ease-out infinite}
-@keyframes grow{0%,10%{transform:scaleX(0)}40%,90%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.seg{animation:seg 16s steps(1) 3}
+.seg.first{fill:#39d3bb}
+@keyframes seg{0%{fill:#39d3bb}25%,100%{fill:#2a313a}}
+.lbl{animation:lbl 16s steps(1) 3}
+.lbl.first{fill:#e6edf3}
+@keyframes lbl{0%{fill:#e6edf3}25%,100%{fill:#4d5562}}
+.bar1{animation:grow 3s ease-out .8s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 """
     o = []
     o.append('<defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">'
              '<stop offset="0" stop-color="#d2fff1"/><stop offset=".45" stop-color="#7ee7c7"/>'
              '<stop offset="1" stop-color="#58a6ff"/></linearGradient>'
-             '<filter id="glow" x="-10%" y="-10%" width="120%" height="120%">'
-             '<feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/>'
-             '<feMergeNode in="SourceGraphic"/></feMerge></filter>'
-             '<clipPath id="doc"><rect x="752" y="78" width="300" height="214" rx="4"/></clipPath>'
+                          '<clipPath id="doc"><rect x="752" y="78" width="300" height="214" rx="4"/></clipPath>'
              '<linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39d3bb" stop-opacity="0"/>'
              '<stop offset="1" stop-color="#39d3bb" stop-opacity=".55"/></linearGradient></defs>')
     o.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="{T["bg"]}" stroke="#262c34"/>')
@@ -215,7 +222,7 @@ def hero():
     ]
     cy = 418
     for i, (n, name, sub, items, link) in enumerate(caps):
-        o.append(f'<g class="cap" style="animation-delay:{i*4}s">')
+        o.append(f'<g class="cap{" first" if i == 0 else ""}" style="{rot(i)}">')
         o.append(f'<text x="{X0+4}" y="{cy}" class="m" font-size="11"><tspan fill="{T["blue"]}">{n}</tspan>'
                  f'<tspan fill="{T["muted"]}"> — </tspan><tspan fill="{T["text"]}" font-weight="700">{name}</tspan></text>')
         o.append(txt(X0 + 4, cy + 17, sub, 11, T["muted"], "m"))
@@ -225,8 +232,8 @@ def hero():
     labels = ["vision", "language", "cloud", "assurance"]
     for i, lab in enumerate(labels):
         sx = X0 + 4 + i * 116
-        o.append(f'<rect class="seg" style="animation-delay:{i*4}s" x="{sx}" y="502" width="106" height="2" fill="#2a313a"/>')
-        o.append(f'<text class="m lbl" style="animation-delay:{i*4}s" x="{sx}" y="519" font-size="10.5" fill="#4d5562">{lab}</text>')
+        o.append(f'<rect class="seg{" first" if i == 0 else ""}" style="{rot(i)}" x="{sx}" y="502" width="106" height="2" fill="#2a313a"/>')
+        o.append(f'<text class="m lbl{" first" if i == 0 else ""}" style="{rot(i)}" x="{sx}" y="519" font-size="10.5" fill="#4d5562">{lab}</text>')
 
     # status bar
     o.append(f'<path d="M.5 540H{W-.5}v26a13.5 13.5 0 0 1-13.5 13.5H14A13.5 13.5 0 0 1 .5 566z" fill="{T["bar"]}"/>')
