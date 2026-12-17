@@ -104,6 +104,16 @@ I'm an AI undergraduate at **Kyonggi University** (Division of AI Computer Scien
 
 <br/>
 
+<sub><code>❯ cat ~/experience</code></sub>
+
+## Experience
+
+**Internship · KT** &nbsp;`Apr – Jun 2025 · Seoul`
+
+Participated in a structured HQ intern program. Visited the Gwacheon Network Operations Center, authored a 19-page internal report on SwarmNet-AI drone applications, and received 1:1 feedback from a senior executive.
+
+<br/>
+
 <div align="center">
 <sub><code>❯ exit</code> &nbsp;·&nbsp; Suwon, Republic of Korea &nbsp;·&nbsp; <a href="mailto:digd6382@gmail.com">digd6382@gmail.com</a></sub>
 </div>
